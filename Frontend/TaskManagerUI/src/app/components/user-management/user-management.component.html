@@ -1,0 +1,49 @@
+<div class="admin-container">
+  <div class="header">
+    <h2><i class="fas fa-users-shield"></i> Gestão de Utilizadores</h2>
+    <button class="btn-back" (click)="goBack()">Voltar às Tarefas</button>
+  </div>
+
+  <div class="add-user-section card">
+    <h3>Criar Novo Utilizador</h3>
+    <div class="form-row">
+      <input type="email" [(ngModel)]="newUserEmail" placeholder="Email">
+      <input type="password" [(ngModel)]="newUserPassword" placeholder="Password">
+      <select [(ngModel)]="newUserRole">
+        <option value="member">Member</option>
+        <option value="manager">Manager</option>
+      </select>
+      <button class="btn-add" (click)="addUser()">
+        <i class="fas fa-user-plus"></i> Criar
+      </button>
+    </div>
+  </div>
+
+  <table class="user-table">
+    <thead>
+      <tr>
+        <th>Email</th>
+        <th>Role Atual</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let user of users">
+        <td>{{ user.email }}</td>
+        <td>
+          <span [class]="'badge ' + user.role">
+            {{ user.role | uppercase }}
+          </span>
+        </td>
+        <td class="actions">
+          <button (click)="toggleRole(user)" class="btn-role">
+            <i class="fas fa-sync"></i> Alternar Role
+          </button>
+          <button (click)="onDelete(user.id)" class="btn-delete">
+            <i class="fas fa-user-slash"></i> Remover
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

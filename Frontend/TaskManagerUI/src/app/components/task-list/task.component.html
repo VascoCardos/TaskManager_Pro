@@ -1,0 +1,66 @@
+<div class="task-container">
+  <div class="header">
+    <h2>Tarefas ({{ userRole }})</h2>
+    <button *ngIf="userRole === 'admin'" class="btn-admin" (click)="goToAdmin()">
+      <i class="fas fa-users-cog"></i> Gerir Users
+    </button>
+    <button class="btn-logout" (click)="onLogout()">Sair</button>
+  </div>
+
+  <div class="add-task-form">
+    <form [formGroup]="taskForm" (ngSubmit)="onAddTask()">
+      <div class="form-row">
+        <input type="text" formControlName="title" placeholder="Título..." />
+        <input type="text" formControlName="description" placeholder="Descrição..." />
+        <button type="submit" [disabled]="taskForm.invalid">Add</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="task-card">
+    <table *ngIf="tasks.length > 0; else noTasks">
+      <thead>
+        <tr>
+          <th>Tarefa</th>
+          <th>Dono</th>
+          <th>Estado</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let task of tasks">
+          <td>
+            <strong>{{ task.title }}</strong><br>
+            <small>{{ task.description }}</small>
+          </td>
+          <td>{{ task.user?.email || 'Eu' }}</td>
+          <td>
+            <span [class.completed]="task.status === 2" class="status-badge">
+              {{ task.status === 0 ? 'Pendente' : task.status === 1 ? 'Em Curso' : 'Concluída' }}
+            </span>   
+          </td>
+          <td class="actions">
+            <button 
+              (click)="onToggleStatus(task)" 
+              [class.btn-done]="task.status === 2"
+              [class.btn-pending]="task.status !== 2"
+              title="Alterar Estado">
+              <i class="fas" [ngClass]="task.status === 2 ? 'fa-circle' : 'fa-check-circle'"></i>
+              {{ task.status === 2 ? ' Pendente' : ' Concluída' }}
+            </button>
+
+            <button 
+              class="btn-delete" 
+              (click)="onDelete(task.id)" 
+              type="button">
+              <i class="fas fa-trash-alt"></i> Eliminar
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <ng-template #noTasks>
+      <p>Vazio.</p>
+    </ng-template>
+  </div>
+</div>
